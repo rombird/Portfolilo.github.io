@@ -1,5 +1,6 @@
 (window.PROJECTS = window.PROJECTS || []).push({
     id:'tour',
+    category: 'data',    
     title:"Korea's Tourism Deficit: A Data-Driven Diagnosis",
     summary:'국민여행조사데이터 기반 문제점 진단과 해결방안 제시',
     period:'2025.11',

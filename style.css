@@ -19,6 +19,7 @@
   --line: #2b2b2b;
   --frame: #6e0a0a;
   --blue: #a9cde2;
+  --blue-deep: #3f7ea6; 
   --serif: 'portfolio', 'Pretendard', 'Times New Roman', serif;
   /* 영문 제목용 */
   --sans: 'Pretendard', -apple-system, 'Malgun Gothic', sans-serif;
@@ -296,6 +297,20 @@ h2 {
   display: block
 }
 
+/* 프로젝트 카테고리 */
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.badge-none { display: none; }          /* category 없으면 숨김 */
+.badge-web  { background: #e3f0ff; color: #1a5fb4; }
+.badge-data { background: #e2f5e9; color: #1e7a43; }
+.badge-mini { background: #fff0dc; color: #b3600a; }
+
 /* 프로젝트내 이미지 관련 CSS */
 .figs { 
   display: grid;
@@ -306,7 +321,7 @@ h2 {
 .figs figure { margin:0; }
 .figs img {
   width: 100%;
-  height: 28vh;            /* 화면 높이에 맞춰 두 줄이 들어오도록 */
+  height: 28vh;           
   object-fit: contain;
   background: #fff;
   border-radius: 6px;
@@ -314,36 +329,57 @@ h2 {
   cursor: zoom-in;
 }
 .figs figcaption {
-  font-size: .8cqw;
+  font-size: 1cqw;
   color: #666;
   line-height: 1.5;
   margin-top: .5cqw;
-}
+} 
 
+/* 이미지 4개: 왼쪽에 세로형 1장, 오른쪽에 3장을 세로로 쌓기 */
+.figs.hero {
+  grid-template-columns: 1.6fr 1fr;
+  grid-template-rows: repeat(3, auto);
+  gap: 1.2cqw 1.6cqw;
+}
+.figs.hero figure:first-child { grid-row: 1 / 4; }   /* 3행을 모두 차지 */
+.figs.hero figure:first-child img { height: 58vh; }  /* 세로로 길게 */
+.figs.hero figure:nth-child(n+2) img { 
+  height: 15.5vh;
+  object-fit: cover;          /* 흰 여백 대신 꽉 채움 */
+  object-position: top;       /* 화면 위쪽 부분이 보이게 */
+} /* 오른쪽 3장 */
+
+/* 프로젝트 내 기본 내용 설정(폰트) */
 .pg {
   position: absolute;
   right: 3cqw;
   bottom: 2cqw;
-  font-size: .9cqw;
+  font-size: 1cqw;
   color: var(--sub)
 }
 
 .d-body p,
 .pg-body p {
-  font-size: .95cqw;   /* 기존 .d-body p 값 그대로 */
-  color: var(--sub);   /* 기존 값 그대로 */
-  line-height: 1.7;    /* 기존 값 그대로 */
+  font-size: 1.25cqw;
+  color: var(--sub);  
+  line-height: 1.7;   
   white-space: pre-line;
 }
 
 .pg-body p b {
   display: inline-block;
   margin-bottom: .3cqw;
-  font-size: 1.05cqw;
+  font-size: 1.4cqw;
   color: #222;
 }
 
-/* 글 1 : 그림 2.6 비율, 그림 쪽을 훨씬 넓게 */
+/* 글을 맨 오른쪽으로: 그림 | 글 */
+.pg-body.two.text-right {
+  grid-template-columns: 3.6fr 1fr;   /* 그림 넓게, 글 좁게 */
+}
+.pg-body.two.text-right p { order: 2; }
+.pg-body.two.text-right .side { order: 1; }
+
 .pg-body.two {
   display: grid;
   grid-template-columns: 1fr 3fr;
@@ -351,6 +387,27 @@ h2 {
   align-items: start;
 }
 .pg-body.two p { max-width: 100%; }
+
+/* 이미지 3개: 가로 3열, 이미지 바로 아래에 캡션 */
+.figs.three {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6cqw;
+}
+.figs.three img {
+  height: auto;
+  aspect-ratio: 1 / 1;       
+  object-fit: contain;
+}
+.figs.three figcaption { font-size: 1.05cqw; margin-top: .6cqw; }
+.figs figcaption b { display: block; font-size: 1.2cqw; color: #222; margin-bottom: .2cqw; }
+
+/* 본문 글은 이미지 위로 올려 한 줄로 */
+.pg-body.two.text-below {
+  grid-template-columns: 1fr;
+  gap: 1.6cqw;
+}
+.pg-body.two.text-below p { order: 1; }
+.pg-body.two.text-below .side { order: 2; }
 
 /* LOGO CSS */
 .p-head {
@@ -366,6 +423,36 @@ h2 {
   object-fit: cover;
   flex: none;
 }
+
+/* 프로젝트 tab이 있는 경우 */
+.part-picks { 
+  display: flex; 
+  gap: 24px; 
+  margin: 15px 0 20px; 
+  border-bottom: 1px solid #ccc;
+}
+
+.part-pick {
+  background: none; 
+  border: 0; 
+  border-bottom: 3px solid transparent; 
+  margin-bottom: -1px;
+  padding: 0 2px 8px; 
+  color: #999; 
+  cursor: pointer; 
+  text-align: left;
+  transition: color .2s, border-color .2s;
+}
+.part-pick strong { display: inline; font-size: 15px; margin: 0; }
+.part-pick span { display: none; font-size: 24px; }              /* 중복 설명 숨김 */
+.part-pick:hover { color: var(--blue-deep); }
+.part-pick.active { color: var(--ink); border-bottom-color: var(--blue-deep); background: none; box-shadow: none; }
+.part { display: none; }
+
+.part.active { display: block; }
+.part-title { display: none; }   /* 화면에서는 선택 카드가 제목 역할 */
+
+@media (max-width: 800px) { .part-picks { grid-template-columns: 1fr; } }
 
 /* 확대창 */
 .zoom { position:fixed; inset:0; background:rgba(0,0,0,.75); display:flex; align-items:center; justify-content:center; z-index:9999; cursor:zoom-out; }
@@ -424,7 +511,6 @@ nav a.on {
   color: inherit
 }
 
-
 .go {
   display: block;
   margin-top: 1.2cqw;
@@ -481,6 +567,13 @@ nav a.on {
 }
 
 .side { display:flex; flex-direction:column; gap:1.6cqw; min-width:0; }
+
+/* 파트가 있는 슬라이드는 높이 자동 + 화면에서는 스크롤 */
+.detail .slide.has-parts { aspect-ratio: auto; overflow: visible; }
+
+/* 텍스트 위, 미디어 아래로 쌓기 */
+.part .d-top { grid-template-columns: 1fr; }
+.part .shot { width: 100%; }
 
 /* 이미지 2개일 때는 낮춰서 표 자리를 남김 */
 .figs.ba { grid-template-columns:1fr 1fr; }
@@ -636,7 +729,8 @@ nav a.on {
   nav,
   .screen-only,
   .go,
-  .x {
+  .x,
+  .part-picks {
     display: none;
   }
 
@@ -674,6 +768,37 @@ nav a.on {
     height: 720px;
     box-shadow: none;
     break-after: page;
+  }
+
+    /* parts가 있는 슬라이드: 높이 제한 해제 */
+  .detail .slide:has(.parts) {
+    height: auto;
+    aspect-ratio: auto;
+    overflow: visible;
+    padding: 0;
+    break-after: auto;
+  }
+
+  /* 슬라이드 상단 공통 제목/요약은 숨김 (각 파트 페이지에 프로젝트명이 들어감) */
+  .slide:has(.parts) > .d-head,
+  .slide:has(.parts) > .d-sum {
+    display: none;
+  }
+
+  /* 파트 1개 = PDF 1페이지, 화면에서 닫혀 있어도 전부 펼침 */
+  .part {
+    display: block !important;
+    width: 1280px;
+    height: 720px;
+    box-sizing: border-box;
+    overflow: hidden;
+    break-after: page;
+    padding: 48px 56px;      /* ← 기존 .slide의 padding 값으로 맞춰주세요 */
+  }
+
+  .part-proj,
+  .part-title {
+    display: block;
   }
 }
 
