@@ -687,6 +687,48 @@ nav a.on {
 .links a img{ width:2.2cqw; height:2.2cqw; display:block; transition:opacity .2s; }
 .links a:hover img{ opacity:.6; }
 
+
+/* tourism.js */
+.ly { white-space: normal; text-align: left; color: #222; line-height: 1.6; word-break: keep-all; }
+.ly small { display: block; font-size: 11px; font-weight: 700; color: #777; }
+.ly h5 { margin: 8px 0; font-size: 16px; }
+.ly span { font-size: 13px; color: #666; }
+.ly-label { font-size: 12px; font-weight: 700; margin-bottom: 14px; }
+.ly-title { font-size: 22px; margin-bottom: 32px; }
+
+.ly-cols { display: grid; gap: 28px; }
+.ly-cols.c2 { grid-template-columns: 1fr 1fr; }
+.ly-cols.c3 { grid-template-columns: repeat(3, 1fr); }
+.c2 .ly-col + .ly-col { border-left: 1px solid #e5e5e5; padding-left: 28px; }
+.ly-ins { border-top: 1px solid #e5e5e5; margin-top: 24px; padding-top: 16px; }
+
+.ly-goal { display: flex; gap: 32px; align-items: center; margin-top: 28px; padding: 18px 22px;
+  background: #f4f4f4; border-radius: 8px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.ly-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+.ly-card { padding: 18px; text-align: center; border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,.08); break-inside: avoid; }
+.ly-card img { width: 100%; height: 180px; object-fit: contain; margin-bottom: 10px; }
+
+.pg-body > p:empty { display: none; }
+.pg-body > .ly { width: 100%; }
+
+.d-title.sm:empty { display: none; }
+.d-body:empty { display: none; }
+.d-title { word-break: keep-all; }
+
+/* tour 첫 장: 이미지를 글 아래에 크게 */
+/* tour 첫 장: 이미지를 글 아래에 크게 */
+#d-tour .d-top { display: block; }
+#d-tour .d-top .shot { width: 100%; height: auto; aspect-ratio: auto; margin-top: 24px; background: transparent; }
+#d-tour .d-top .shot img { display: block; width: auto; height: auto; max-width: 100%; max-height: 50vh; margin: 0 auto; object-fit: contain; }
+
+@media screen and (max-width: 700px) {
+  .ly-cols.c2, .ly-cols.c3 { grid-template-columns: 1fr; }
+  .c2 .ly-col + .ly-col { border-left: 0; padding-left: 0; }
+}
+
+
+
 /* 슬라이드 진입 효과: 시작 시 한 번만, 커버 제목만 */
 .title {
   animation: rise .9s ease both
@@ -807,3 +849,4 @@ nav a.on {
     display: none
   }
 }
+
