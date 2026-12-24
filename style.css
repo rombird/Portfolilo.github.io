@@ -689,6 +689,20 @@ nav a.on {
 
 
 /* tourism.js */
+/* 1. 글꼴·색을 뒷장과 맞추기 */
+#d-tour .slide, #d-tour .slide * { font-family: 'Pretendard', sans-serif; }
+#d-tour .d-title { font-weight: 700; color: #222; }
+
+/* 2. 첫 장 글자 키우기 */
+#d-tour .d-top .d-sum { font-size: 20px; color: #444; }
+#d-tour .meta { font-size: 17px; row-gap: 10px; }
+#d-tour .meta dt { color: #222; font-weight: 700; }
+#d-tour .meta dd { color: #555; }
+
+/* 3. 뒷장의 프로젝트 제목 숨기고 영문 라벨을 제목처럼 */
+#d-tour .slide > p.d-sum { display: none; }
+#d-tour .ly-label { font-size: 20px; }
+
 .ly { white-space: normal; text-align: left; color: #222; line-height: 1.6; word-break: keep-all; }
 .ly small { display: block; font-size: 11px; font-weight: 700; color: #777; }
 .ly h5 { margin: 8px 0; font-size: 16px; }
@@ -716,7 +730,6 @@ nav a.on {
 .d-body:empty { display: none; }
 .d-title { word-break: keep-all; }
 
-/* tour 첫 장: 이미지를 글 아래에 크게 */
 /* tour 첫 장: 이미지를 글 아래에 크게 */
 #d-tour .d-top { display: block; }
 #d-tour .d-top .shot { width: 100%; height: auto; aspect-ratio: auto; margin-top: 24px; background: transparent; }
