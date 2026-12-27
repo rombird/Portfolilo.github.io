@@ -1,0 +1,75 @@
+/* ===== 프로젝트 상세 공통 (tour, jobayo) =====
+   프로젝트를 추가하려면 :is( ) 안에 #d-아이디 를 넣으면 됩니다. */
+
+/* 1. 글꼴·색 */
+:is(#d-tour, #d-jobayo) .slide,
+:is(#d-tour, #d-jobayo) .slide * { font-family: 'Pretendard', sans-serif; }
+:is(#d-tour, #d-jobayo) .d-title { font-weight: 700; color: #222; }
+
+/* 2. 첫 장 글자 크기 */
+:is(#d-tour, #d-jobayo) .d-top .d-sum { font-size: 20px; color: #444; }
+:is(#d-tour, #d-jobayo) .meta { font-size: 17px; row-gap: 10px; }
+:is(#d-tour, #d-jobayo) .meta dt { color: #222; font-weight: 700; }
+:is(#d-tour, #d-jobayo) .meta dd { color: #555; }
+
+/* 3. 뒷장: 프로젝트 제목 숨기고 라벨을 제목처럼 */
+:is(#d-tour, #d-jobayo) .slide > p.d-sum { display: none; }
+:is(#d-tour, #d-jobayo) .ly-label { font-size: 20px; }
+
+
+#d-jobayo .ly-title br { display: none; }
+#d-jobayo .ly-title br,
+#d-아이디 .ly-title br { display: none; }
+
+/* ===== 뒷장 레이아웃 ===== */
+.ly { white-space: normal; text-align: left; color: #222; line-height: 1.6; word-break: keep-all; }
+.ly small { display: block; font-size: 11px; font-weight: 700; color: #777; }
+.ly h5 { margin: 8px 0; font-size: 16px; }
+.ly span { font-size: 13px; color: #666; }
+.ly-label { font-size: 12px; font-weight: 700; margin-bottom: 14px; }
+.ly-title { font-size: 22px; margin-bottom: 32px; }
+
+.ly-cols { display: grid; gap: 28px; }
+.ly-cols.c2 { grid-template-columns: 1fr 1fr; }
+.ly-cols.c3 { grid-template-columns: repeat(3, 1fr); }
+.c2 .ly-col + .ly-col { border-left: 1px solid #e5e5e5; padding-left: 28px; }
+.ly-ins { border-top: 1px solid #e5e5e5; margin-top: 24px; padding-top: 16px; }
+
+.ly-goal { display: flex; gap: 32px; align-items: center; margin-top: 28px; padding: 18px 22px;
+  background: #f4f4f4; border-radius: 8px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.ly-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+.ly-card { padding: 18px; text-align: center; border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,.08); break-inside: avoid; }
+.ly-card img { display: block; width: 100%; height: 40vh; object-fit: contain; margin-bottom: 10px; }
+
+.pg-body > p:empty { display: none; }
+.pg-body > .ly { width: 100%; }
+.d-title.sm:empty { display: none; }
+.d-body:empty { display: none; }
+.d-title { word-break: keep-all; }
+
+/* ===== tour 전용: 첫 장 이미지를 글 아래에 크게 ===== */
+#d-tour .d-top { display: block; }
+#d-tour .d-top .shot { width: 100%; height: auto; aspect-ratio: auto; margin-top: 24px; background: transparent; }
+#d-tour .d-top .shot img { display: block; width: auto; height: auto; max-width: 100%; max-height: 50vh; margin: 0 auto; object-fit: contain; }
+
+@media screen and (max-width: 700px) {
+  .ly-cols.c2, .ly-cols.c3 { grid-template-columns: 1fr; }
+  .c2 .ly-col + .ly-col { border-left: 0; padding-left: 0; }
+}
+
+/* ===== ly 장은 전체 폭 사용 (기존 '이미지+글' 칸 배치 해제) ===== */
+.pg-body:has(.ly) { display: block !important; width: 100%; }
+.pg-body:has(.ly) > *, .pg-body .ly { width: 100% !important; max-width: none !important; }
+.ly-cards .ly-card { min-width: 0; }
+
+/* ===== 이미지 클릭 확대 ===== */
+.ly-card img, .pg-body img { cursor: zoom-in; }
+dialog.zoom { margin: auto; padding: 0; border: 0; background: transparent; max-width: 94vw; max-height: 94vh; overflow: hidden; }
+dialog.zoom img { display: block; max-width: 94vw; max-height: 94vh; cursor: zoom-out; }
+dialog.zoom::backdrop { background: rgba(0,0,0,.8); }
+
+/* jobayo 첫 장: 글은 전체 폭, 이미지는 아래에 크게 */
+#d-jobayo .d-top { display: block; }
+#d-jobayo .d-top .shot { width: 100%; height: auto; aspect-ratio: auto; margin-top: 24px; background: transparent; }
+#d-jobayo .d-top .shot img { display: block; width: auto; height: auto; max-width: 100%; max-height: 45vh; margin: 0 auto; object-fit: contain; }

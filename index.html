@@ -14,6 +14,7 @@
     href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="project-detail.css">
 
 </head>
 
@@ -23,7 +24,7 @@
     <a href="#home" class="on">&lt;/Home&gt;</a>
     <a href="#about">&lt;/AboutMe&gt;</a>
     <a href="#projects">&lt;/Projects&gt;</a>
-    <!-- <a href="#skills">&lt;/Skills&gt;</a> -->
+    <a href="#skills">&lt;/Skills&gt;</a>
   </nav>
 
   <!-- 1. 표지 -->
@@ -90,16 +91,50 @@
   <div id="details"></div>
 
   <!-- 4. Skills -->
-  <!-- <section class="stage" id="skills">
+  <!-- 4. Skills -->
+<section class="stage" id="skills">
   <div class="slide">
     <h2>Skills</h2>
-    <div class="chips">
-      <span>HTML</span><span>CSS</span><span>JS</span><span>Tailwind</span><span>React</span><span>Node.js</span>
-      <span>Spring Boot</span><span>Figma</span><span>MySQL</span><span>R</span><span>Python</span><span>GitHub</span>
+    <div class="skill-grid">
+      <div class="skill-box">
+        <h3>Frontend</h3>
+        <ul>
+          <li><img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/html5/html5-original.svg" alt="">HTML</li>
+          <li><img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/css3/css3-original.svg" alt="">CSS</li>
+          <li><img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/javascript/javascript-original.svg" alt="">JavaScript</li>
+          <li><img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/tailwindcss/tailwindcss-original.svg" alt="">Tailwind</li>
+          <li><img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/react/react-original.svg" alt="">React</li>
+        </ul>
+      </div>
+      <div class="skill-box">
+        <h3>Backend &amp; DB</h3>
+        <ul>
+          <li><img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/nodejs/nodejs-original.svg" alt="">Node.js</li>
+          <li><img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/spring/spring-original.svg" alt="">Spring Boot</li>
+          <li><img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/mysql/mysql-original.svg" alt="">MySQL</li>
+        </ul>
+      </div>
+      <div class="skill-box">
+        <h3>Data</h3>
+        <ul>
+          <li><img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/python/python-original.svg" alt="">Python</li>
+          <li><img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/r/r-original.svg" alt="">R</li>
+        </ul>
+        <p class="skill-sub">학습 경험 <span>SAS</span><span>SPSS</span></p>
+      </div>
+      <div class="skill-box">
+        <h3>Tools</h3>
+        <ul>
+          <li><img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/figma/figma-original.svg" alt="">Figma</li>
+          <li><img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/github/github-original.svg" alt="">GitHub</li>
+        </ul>
+      </div>
     </div>
   </div>
-</section> -->
+</section>
 
+
+  <script src="projects/ly.js"></script>
   <script src="projects/job-a-yo.js"></script>
   <script src="projects/tourism.js"></script>
   <script src="projects/lab.js"></script>
